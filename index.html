@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>NEXORIG - Gamer Hardware Store</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#060611;
+    overflow-x:hidden;
+    color:white;
+    font-family:'Poppins',sans-serif;
+}
+
+/* =========================
+   VARIABLES
+========================= */
+
+:root{
+    --primary:#7b2cff;
+    --secondary:#00d9ff;
+    --pink:#ff2cfb;
+    --dark:#0c0c16;
+    --card:rgba(255,255,255,0.05);
+    --border:rgba(255,255,255,0.08);
+    --shadow:0 20px 50px rgba(0,0,0,0.45);
+}
+
+/* =========================
+   CYBER GRID
+========================= */
+
+.grid{
+    position:fixed;
+    inset:0;
+    background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size:40px 40px;
+    z-index:-5;
+}
+
+/* =========================
+   RGB LIGHTS
+========================= */
+
+.light{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(140px);
+    opacity:.22;
+    z-index:-4;
+}
+
+.light1{
+    width:500px;
+    height:500px;
+    background:var(--primary);
+    top:-150px;
+    left:-100px;
+    animation:floatLight 8s infinite alternate;
+}
+
+.light2{
+    width:450px;
+    height:450px;
+    background:var(--secondary);
+    bottom:-150px;
+    right:-100px;
+    animation:floatLight 10s infinite alternate;
+}
+
+.light3{
+    width:350px;
+    height:350px;
+    background:var(--pink);
+    top:40%;
+    left:40%;
+    animation:floatLight 12s infinite alternate;
+}
+
+@keyframes floatLight{
+
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(80px,-50px);
+    }
+
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+header{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    padding:22px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.logo{
+    font-size:34px;
+    font-weight:900;
+    font-family:'Orbitron',sans-serif;
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav{
+    display:flex;
+    gap:35px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--secondary);
+}
+
+.nav-right{
+    display:flex;
+    gap:15px;
+}
+
+.icon-btn{
+    width:52px;
+    height:52px;
+    border-radius:18px;
+    border:none;
+    background:rgba(255,255,255,0.05);
+    color:white;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.icon-btn:hover{
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    transform:translateY(-5px);
+}
+
+.menu-toggle{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:150px 7% 100px;
+    position:relative;
+}
+
+.hero-content{
+    width:52%;
+}
+
+.hero-content span{
+    color:var(--secondary);
+    font-weight:600;
+    font-size:20px;
+}
+
+.hero-content h1{
+    font-size:95px;
+    line-height:95px;
+    margin:25px 0;
+    font-weight:900;
+    font-family:'Orbitron',sans-serif;
+}
+
+.gradient{
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-content p{
+    width:85%;
+    color:#cfcfcf;
+    line-height:34px;
+    font-size:18px;
+    margin-bottom:45px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+}
+
+.btn-main{
+    padding:18px 42px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.btn-main:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(123,44,255,.35);
+}
+
+.btn-outline{
+    padding:18px 42px;
+    border-radius:50px;
+    border:1px solid rgba(255,255,255,0.12);
+    background:rgba(255,255,255,0.03);
+    color:white;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.btn-outline:hover{
+    background:white;
+    color:black;
+}
+
+/* =========================
+   CYBER PC
+========================= */
+
+.hero-pc{
+    width:42%;
+    position:relative;
+}
+
+.hero-pc img{
+    width:100%;
+    filter:drop-shadow(0 20px 40px rgba(123,44,255,.35));
+    animation:floatPc 6s ease-in-out infinite;
+}
+
+@keyframes floatPc{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stats{
+    width:86%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.stat-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    border-radius:35px;
+    padding:40px;
+    text-align:center;
+    transition:.4s;
+}
+
+.stat-card:hover{
+    transform:translateY(-10px);
+}
+
+.stat-card h2{
+    font-size:60px;
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.stat-card p{
+    color:#bbb;
+}
+
+/* =========================
+   SECTION TITLE
+========================= */
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title span{
+    color:var(--secondary);
+    font-weight:600;
+}
+
+.section-title h2{
+    font-size:65px;
+    margin-top:10px;
+    font-family:'Orbitron',sans-serif;
+}
+
+/* =========================
+   CATEGORIES
+========================= */
+
+.categories{
+    width:86%;
+    margin:140px auto;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+}
+
+.category{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:35px;
+    padding:45px;
+    text-align:center;
+    transition:.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.category:hover{
+    transform:translateY(-10px);
+    border-color:rgba(0,217,255,.45);
+}
+
+.category::before{
+    content:'';
+    position:absolute;
+    width:220px;
+    height:220px;
+    background:rgba(123,44,255,.15);
+    border-radius:50%;
+    top:-100px;
+    right:-100px;
+}
+
+.category i{
+    font-size:42px;
+    margin-bottom:25px;
+    color:var(--secondary);
+}
+
+.category h3{
+    font-size:28px;
+}
+
+/* =========================
+   PRODUCTS
+========================= */
+
+.products{
+    width:86%;
+    margin:140px auto;
+}
+
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+}
+
+.product-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    border-radius:35px;
+    overflow:hidden;
+    transition:.4s;
+    position:relative;
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+}
+
+.product-card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    transition:.6s;
+}
+
+.product-card:hover img{
+    transform:scale(1.08);
+}
+
+.rgb-tag{
+    position:absolute;
+    top:20px;
+    left:20px;
+    padding:10px 20px;
+    border-radius:50px;
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    font-size:14px;
+    font-weight:700;
+}
+
+.product-info{
+    padding:30px;
+}
+
+.product-info h3{
+    font-size:26px;
+    margin-bottom:10px;
+}
+
+.product-info p{
+    color:#bbb;
+    line-height:28px;
+}
+
+.product-specs{
+    margin:20px 0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.spec{
+    padding:8px 15px;
+    border-radius:50px;
+    background:#161622;
+    font-size:13px;
+}
+
+.product-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:25px;
+}
+
+.price{
+    font-size:34px;
+    color:var(--secondary);
+    font-weight:900;
+}
+
+.product-actions{
+    display:flex;
+    gap:10px;
+}
+
+.action-btn{
+    width:55px;
+    height:55px;
+    border:none;
+    border-radius:18px;
+    background:#161622;
+    color:white;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.action-btn:hover{
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+}
+
+/* =========================
+   PC BUILDER
+========================= */
+
+.builder{
+    width:86%;
+    margin:140px auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.builder-panel{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:40px;
+    padding:50px;
+    backdrop-filter:blur(18px);
+}
+
+.builder-panel h2{
+    font-size:55px;
+    margin-bottom:20px;
+    font-family:'Orbitron',sans-serif;
+}
+
+.builder-panel p{
+    color:#bbb;
+    line-height:34px;
+    margin-bottom:35px;
+}
+
+.compatibility{
+    background:#13131f;
+    border-radius:25px;
+    padding:25px;
+    margin-bottom:20px;
+}
+
+.compatibility h4{
+    margin-bottom:10px;
+    color:var(--secondary);
+}
+
+.builder-image img{
+    width:100%;
+    animation:floatPc 6s ease-in-out infinite;
+}
+
+/* =========================
+   FPS ESTIMATOR
+========================= */
+
+.fps{
+    width:86%;
+    margin:140px auto;
+    background:rgba(255,255,255,0.05);
+    border-radius:45px;
+    padding:80px;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.fps-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    margin-top:40px;
+}
+
+.fps-card{
+    background:#13131f;
+    border-radius:30px;
+    padding:40px;
+    text-align:center;
+}
+
+.fps-card h3{
+    margin-bottom:20px;
+}
+
+.fps-number{
+    font-size:75px;
+    font-weight:900;
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* =========================
+   REVIEWS
+========================= */
+
+.reviews{
+    width:86%;
+    margin:140px auto;
+}
+
+.review-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.review{
+    background:rgba(255,255,255,0.05);
+    border-radius:35px;
+    padding:40px;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.review img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:20px;
+}
+
+.review p{
+    color:#bbb;
+    line-height:30px;
+    margin-bottom:20px;
+}
+
+.stars{
+    color:#ffd700;
+    margin-bottom:20px;
+}
+
+/* =========================
+   AI SECTION
+========================= */
+
+.ai{
+    width:86%;
+    margin:140px auto;
+    background:
+    linear-gradient(to right,rgba(0,0,0,.75),rgba(0,0,0,.55)),
+    url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1974&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    border-radius:45px;
+    padding:100px;
+    overflow:hidden;
+    position:relative;
+}
+
+.ai::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(123,44,255,.18);
+    border-radius:50%;
+    top:-200px;
+    right:-120px;
+}
+
+.ai-content{
+    width:55%;
+    position:relative;
+    z-index:2;
+}
+
+.ai-content h2{
+    font-size:75px;
+    line-height:75px;
+    margin-bottom:25px;
+    font-family:'Orbitron',sans-serif;
+}
+
+.ai-content p{
+    color:#ddd;
+    line-height:34px;
+    margin-bottom:35px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:#040404;
+    padding:90px 7%;
+    margin-top:140px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:40px;
+}
+
+.footer-logo{
+    font-size:42px;
+    font-weight:900;
+    font-family:'Orbitron',sans-serif;
+    background:linear-gradient(to right,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:20px;
+}
+
+.footer-col h4{
+    margin-bottom:20px;
+}
+
+.footer-col a{
+    display:block;
+    color:#aaa;
+    text-decoration:none;
+    margin-bottom:12px;
+    transition:.3s;
+}
+
+.footer-col a:hover{
+    color:white;
+}
+
+/* =========================
+   REVEAL
+========================= */
+
+.reveal{
+    opacity:0;
+    transform:translateY(80px);
+    transition:1s;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1200px){
+
+    .products-grid,
+    .category-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:950px){
+
+    nav{
+        position:fixed;
+        top:90px;
+        right:-100%;
+        width:300px;
+        height:calc(100vh - 90px);
+        background:#111;
+        flex-direction:column;
+        padding:40px;
+        transition:.4s;
+    }
+
+    nav.active{
+        right:0;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+        gap:60px;
+    }
+
+    .hero-content{
+        width:100%;
+    }
+
+    .hero-content p{
+        width:100%;
+    }
+
+    .hero-pc{
+        width:100%;
+    }
+
+    .builder{
+        grid-template-columns:1fr;
+    }
+
+    .fps-grid,
+    .review-grid{
+        grid-template-columns:1fr;
+    }
+
+    .ai-content{
+        width:100%;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .products-grid,
+    .category-grid,
+    .stats,
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero-content h1{
+        font-size:55px;
+        line-height:60px;
+    }
+
+    .section-title h2{
+        font-size:42px;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .builder-panel h2,
+    .ai-content h2{
+        font-size:45px;
+        line-height:50px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="grid"></div>
+
+<div class="light light1"></div>
+<div class="light light2"></div>
+<div class="light light3"></div>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header>
+
+    <div class="logo">
+        NEXORIG
+    </div>
+
+    <nav id="nav">
+
+        <a href="#">Gaming</a>
+        <a href="#">Componentes</a>
+        <a href="#">PCs Armadas</a>
+        <a href="#">Streaming</a>
+        <a href="#">Setup Creator</a>
+
+    </nav>
+
+    <div class="nav-right">
+
+        <button class="icon-btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <button class="icon-btn">
+            <i class="fa-solid fa-heart"></i>
+        </button>
+
+        <button class="icon-btn">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </button>
+
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+    </div>
+
+</header>
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span>CYBERPUNK GAMING STORE</span>
+
+        <h1>
+            Armá tu
+            setup
+            <span class="gradient">
+                definitivo
+            </span>
+        </h1>
+
+        <p>
+            Hardware gamer premium, PCs armadas,
+            benchmarks, compatibilidad automática
+            y configuración inteligente IA.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button class="btn-main">
+                Armar PC
+            </button>
+
+            <button class="btn-outline">
+                Ver Componentes
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="hero-pc">
+
+        <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=1974&auto=format&fit=crop">
+
+    </div>
+
+</section>
+
+<!-- =========================
+     STATS
+========================= -->
+
+<section class="stats reveal">
+
+    <div class="stat-card">
+
+        <h2 class="counter" data-target="350">0</h2>
+
+        <p>Componentes</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2 class="counter" data-target="120">0</h2>
+
+        <p>PCs armadas</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2 class="counter" data-target="99">0</h2>
+
+        <p>% compatibilidad</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2 class="counter" data-target="24">0</h2>
+
+        <p>Benchmarks IA</p>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     CATEGORIES
+========================= -->
+
+<section class="categories">
+
+    <div class="section-title reveal">
+
+        <span>SECCIONES</span>
+
+        <h2>Gaming Universe</h2>
+
+    </div>
+
+    <div class="category-grid">
+
+        <div class="category reveal">
+
+            <i class="fa-solid fa-microchip"></i>
+
+            <h3>Procesadores</h3>
+
+        </div>
+
+        <div class="category reveal">
+
+            <i class="fa-solid fa-memory"></i>
+
+            <h3>RAM RGB</h3>
+
+        </div>
+
+        <div class="category reveal">
+
+            <i class="fa-solid fa-tv"></i>
+
+            <h3>Monitores</h3>
+
+        </div>
+
+        <div class="category reveal">
+
+            <i class="fa-solid fa-fan"></i>
+
+            <h3>Cooling</h3>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     PRODUCTS
+========================= -->
+
+<section class="products">
+
+    <div class="section-title reveal">
+
+        <span>TOP HARDWARE</span>
+
+        <h2>Best Sellers</h2>
+
+    </div>
+
+    <div class="products-grid">
+
+        <!-- PRODUCT -->
+
+        <div class="product-card reveal">
+
+            <div class="rgb-tag">
+                RTX
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?q=80&w=1974&auto=format&fit=crop">
+
+            <div class="product-info">
+
+                <h3>RTX 4090</h3>
+
+                <p>
+                    GPU extrema para gaming
+                    ultra 4K y streaming.
+                </p>
+
+                <div class="product-specs">
+
+                    <div class="spec">24GB</div>
+                    <div class="spec">Ray Tracing</div>
+                    <div class="spec">DLSS</div>
+
+                </div>
+
+                <div class="product-bottom">
+
+                    <div class="price">
+                        $2499
+                    </div>
+
+                    <div class="product-actions">
+
+                        <button class="action-btn">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </button>
+
+                        <button class="action-btn">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT -->
+
+        <div class="product-card reveal">
+
+            <div class="rgb-tag">
+                RYZEN
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1974&auto=format&fit=crop">
+
+            <div class="product-info">
+
+                <h3>Ryzen 9</h3>
+
+                <p>
+                    Procesador extremo para
+                    gaming y multitarea.
+                </p>
+
+                <div class="product-specs">
+
+                    <div class="spec">16 Cores</div>
+                    <div class="spec">5.7GHz</div>
+                    <div class="spec">AM5</div>
+
+                </div>
+
+                <div class="product-bottom">
+
+                    <div class="price">
+                        $899
+                    </div>
+
+                    <div class="product-actions">
+
+                        <button class="action-btn">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </button>
+
+                        <button class="action-btn">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT -->
+
+        <div class="product-card reveal">
+
+            <div class="rgb-tag">
+                RGB
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1587202372616-b43abea06c2a?q=80&w=1974&auto=format&fit=crop">
+
+            <div class="product-info">
+
+                <h3>RAM RGB 32GB</h3>
+
+                <p>
+                    Memoria gamer RGB ultra
+                    velocidad DDR5.
+                </p>
+
+                <div class="product-specs">
+
+                    <div class="spec">DDR5</div>
+                    <div class="spec">6000MHz</div>
+                    <div class="spec">RGB</div>
+
+                </div>
+
+                <div class="product-bottom">
+
+                    <div class="price">
+                        $289
+                    </div>
+
+                    <div class="product-actions">
+
+                        <button class="action-btn">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </button>
+
+                        <button class="action-btn">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT -->
+
+        <div class="product-card reveal">
+
+            <div class="rgb-tag">
+                OLED
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1974&auto=format&fit=crop">
+
+            <div class="product-info">
+
+                <h3>Gaming Monitor</h3>
+
+                <p>
+                    Monitor ultra wide 240Hz
+                    para esports y creators.
+                </p>
+
+                <div class="product-specs">
+
+                    <div class="spec">240Hz</div>
+                    <div class="spec">OLED</div>
+                    <div class="spec">4K</div>
+
+                </div>
+
+                <div class="product-bottom">
+
+                    <div class="price">
+                        $1299
+                    </div>
+
+                    <div class="product-actions">
+
+                        <button class="action-btn">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </button>
+
+                        <button class="action-btn">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     BUILDER
+========================= -->
+
+<section class="builder">
+
+    <div class="builder-panel reveal">
+
+        <span style="color:var(--secondary);font-weight:600;">
+            PC BUILDER
+        </span>
+
+        <h2>
+            Armá tu PC
+        </h2>
+
+        <p>
+            Compatibilidad automática entre CPU,
+            RAM y motherboard con IA integrada.
+        </p>
+
+        <div class="compatibility">
+
+            <h4>Compatibilidad Detectada</h4>
+
+            <p>
+                Ryzen 9 ✔ Compatible con DDR5 ✔
+                Motherboard X670 ✔ PSU Recomendada 850W
+            </p>
+
+        </div>
+
+        <div class="compatibility">
+
+            <h4>FPS Estimado</h4>
+
+            <p>
+                Cyberpunk 2077 Ultra 4K:
+                142 FPS promedio.
+            </p>
+
+        </div>
+
+        <button class="btn-main">
+            Crear Setup
+        </button>
+
+    </div>
+
+    <div class="builder-image reveal">
+
+        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=1974&auto=format&fit=crop">
+
+    </div>
+
+</section>
+
+<!-- =========================
+     FPS ESTIMATOR
+========================= -->
+
+<section class="fps reveal">
+
+    <div class="section-title">
+
+        <span>BENCHMARKS</span>
+
+        <h2>FPS Estimator</h2>
+
+    </div>
+
+    <div class="fps-grid">
+
+        <div class="fps-card">
+
+            <h3>Cyberpunk 2077</h3>
+
+            <div class="fps-number">
+                144
+            </div>
+
+            <p>FPS ULTRA 4K</p>
+
+        </div>
+
+        <div class="fps-card">
+
+            <h3>Warzone</h3>
+
+            <div class="fps-number">
+                260
+            </div>
+
+            <p>FPS EXTREME</p>
+
+        </div>
+
+        <div class="fps-card">
+
+            <h3>Valorant</h3>
+
+            <div class="fps-number">
+                480
+            </div>
+
+            <p>FPS COMPETITIVE</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     REVIEWS
+========================= -->
+
+<section class="reviews">
+
+    <div class="section-title reveal">
+
+        <span>REVIEWS</span>
+
+        <h2>Gamers Reviews</h2>
+
+    </div>
+
+    <div class="review-grid">
+
+        <div class="review reveal">
+
+            <img src="https://randomuser.me/api/portraits/men/32.jpg">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                “La mejor tienda gamer que vi.
+                El armador de PCs es increíble.”
+            </p>
+
+            <h4>Lucas Vega</h4>
+
+        </div>
+
+        <div class="review reveal">
+
+            <img src="https://randomuser.me/api/portraits/women/44.jpg">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                “Los benchmarks y FPS estimator
+                son brutalmente útiles.”
+            </p>
+
+            <h4>Martina Ruiz</h4>
+
+        </div>
+
+        <div class="review reveal">
+
+            <img src="https://randomuser.me/api/portraits/men/51.jpg">
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                “Setup creator ultra moderno.
+                Se siente next-gen.”
+            </p>
+
+            <h4>Franco Díaz</h4>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     AI SECTION
+========================= -->
+
+<section class="ai reveal">
+
+    <div class="ai-content">
+
+        <span style="color:var(--secondary);font-weight:600;">
+            AI SYSTEM
+        </span>
+
+        <h2>
+            IA Gamer
+            integrada
+        </h2>
+
+        <p>
+            Inteligencia artificial recomendando
+            componentes, compatibilidad, watts
+            y configuraciones perfectas.
+        </p>
+
+        <button class="btn-main">
+            Probar IA
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <div class="footer-logo">
+                NEXORIG
+            </div>
+
+            <p>
+                Hardware gamer premium y setups
+                cyberpunk ultra modernos.
+            </p>
+
+        </div>
+
+        <div class="footer-col">
+
+            <h4>Gaming</h4>
+
+            <a href="#">GPUs</a>
+            <a href="#">Procesadores</a>
+            <a href="#">RAM</a>
+
+        </div>
+
+        <div class="footer-col">
+
+            <h4>Creator</h4>
+
+            <a href="#">Streaming</a>
+            <a href="#">Monitores</a>
+            <a href="#">Setup Builder</a>
+
+        </div>
+
+        <div class="footer-col">
+
+            <h4>Social</h4>
+
+            <a href="#">Discord</a>
+            <a href="#">Instagram</a>
+            <a href="#">YouTube</a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- =========================
+     JS
+========================= -->
+
+<script>
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+const menuToggle=document.getElementById('menuToggle');
+const nav=document.getElementById('nav');
+
+menuToggle.addEventListener('click',()=>{
+
+    nav.classList.toggle('active');
+
+});
+
+/* =========================
+   REVEAL
+========================= */
+
+function reveal(){
+
+    const reveals=document.querySelectorAll('.reveal');
+
+    for(let i=0;i<reveals.length;i++){
+
+        const windowHeight=window.innerHeight;
+        const revealTop=reveals[i].getBoundingClientRect().top;
+        const revealPoint=100;
+
+        if(revealTop < windowHeight - revealPoint){
+
+            reveals[i].classList.add('active');
+
+        }
+
+    }
+
+}
+
+window.addEventListener('scroll', reveal);
+
+reveal();
+
+/* =========================
+   COUNTERS
+========================= */
+
+const counters=document.querySelectorAll('.counter');
+
+counters.forEach(counter=>{
+
+    counter.innerText='0';
+
+    const updateCounter=()=>{
+
+        const target=+counter.getAttribute('data-target');
+        const c=+counter.innerText;
+
+        const increment=target/100;
+
+        if(c < target){
+
+            counter.innerText=`${Math.ceil(c + increment)}`;
+
+            setTimeout(updateCounter,20);
+
+        }else{
+
+            counter.innerText=target;
+
+        }
+
+    }
+
+    updateCounter();
+
+});
+
+/* =========================
+   HEADER EFFECT
+========================= */
+
+window.addEventListener('scroll',()=>{
+
+    const header=document.querySelector('header');
+
+    if(window.scrollY > 50){
+
+        header.style.background='#000';
+
+    }else{
+
+        header.style.background='rgba(0,0,0,0.35)';
+
+    }
+
+});
+
+/* =========================
+   RGB MOUSE EFFECT
+========================= */
+
+document.addEventListener('mousemove',(e)=>{
+
+    document.querySelectorAll('.light').forEach((light,index)=>{
+
+        const speed=(index + 1) * 0.008;
+
+        light.style.transform=
+        `translate(${e.clientX * speed}px,
+        ${e.clientY * speed}px)`;
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
